@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "agentnative-v2-improvement-research",
+  "repo": "C:\\Users\\admin\\Desktop\\projects\\agentnative-v2-full",
+  "question": "Исследовать, чего не хватает проекту agentnativeinc/v2 и как его улучшить: сопоставить текущую реализацию с профессиональным видеомонтажом и media pipeline, компьютерными науками (модели данных, version control, distributed systems, storage, concurrency, security, HCI/agent UX) и техническими подходами (timeline/OTIO, media containers/codecs, diffing, proxies, collaboration, plugin/adapter architecture). Сформировать доказательный gap analysis, варианты архитектуры, приоритеты и roadmap с оценкой сложности/риска.",
+  "phase": "review",
+  "created_at": "2026-11-28T13:10:11.388263+00:00",
+  "updated_at": "2026-11-28T13:22:30.040291+00:00",
+  "next_action": "reviewer decides target-user and production-infrastructure questions before implementation",
+  "done": [
+    "синтез расширен trusted publish-контуром; ledgers дополнены provenance/security claims; validation passed"
+  ],
+  "open_questions": [
+    "Целевой пользователь v2: AI/code-first автор, NLE-монтажёр или смешанная команда?",
+    "Какой production API и объектное хранилище реально доступны для проверки?"
+  ],
+  "budget": {
+    "max_sessions": null,
+    "max_minutes": null,
+    "max_model_calls": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "agentnative-v2-overview",
+  "repo": "C:\\Users\\admin\\Desktop\\projects\\agentnative-v2-full",
+  "question": "Исследовать GitHub-проект agentnativeinc/v2: назначение, архитектура, CLI и ключевые сценарии, модель хранения и публикации, web-прослойку, тестирование/CI, безопасность, зрелость, риски, ограничения и практическую применимость; привязать выводы к исходникам и официальным документам.",
+  "phase": "review",
+  "created_at": "2026-11-28T12:45:46.569982+00:00",
+  "updated_at": "2026-11-28T13:00:02.060161+00:00",
+  "next_action": "Human review of the synthesis; no shared-KB publication is proposed automatically.",
+  "done": [
+    "Final review completed: ledger provenance is valid, synthesis claims map to source-backed records, delegated notes are integrated, and limitations are stated."
+  ],
+  "open_questions": [
+    "No runtime validation of the built CLI, e2e suite or real v2.video API was performed.",
+    "Production uptime, privacy guarantees, adoption and cloud retention remain unverified."
+  ],
+  "budget": {
+    "max_sessions": null,
+    "max_minutes": null,
+    "max_model_calls": null
+  }
+}
