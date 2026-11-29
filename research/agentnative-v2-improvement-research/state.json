@@ -5,14 +5,15 @@
   "question": "Исследовать, чего не хватает проекту agentnativeinc/v2 и как его улучшить: сопоставить текущую реализацию с профессиональным видеомонтажом и media pipeline, компьютерными науками (модели данных, version control, distributed systems, storage, concurrency, security, HCI/agent UX) и техническими подходами (timeline/OTIO, media containers/codecs, diffing, proxies, collaboration, plugin/adapter architecture). Сформировать доказательный gap analysis, варианты архитектуры, приоритеты и roadmap с оценкой сложности/риска.",
   "phase": "review",
   "created_at": "2026-11-28T13:10:11.388263+00:00",
-  "updated_at": "2026-11-28T13:22:30.040291+00:00",
-  "next_action": "reviewer decides target-user and production-infrastructure questions before implementation",
+  "updated_at": "2026-11-29T04:02:10.250987+00:00",
+  "next_action": "choose the next implementation slice: Windows integration, publish preflight, or CAS gc dry-run",
   "done": [
-    "синтез расширен trusted publish-контуром; ledgers дополнены provenance/security claims; validation passed"
+    "актуальный аудит upstream/local состояния; issue #9, PR #6/#7 и Windows compile gap; current-audit note and claims added"
   ],
   "open_questions": [
     "Целевой пользователь v2: AI/code-first автор, NLE-монтажёр или смешанная команда?",
-    "Какой production API и объектное хранилище реально доступны для проверки?"
+    "Какой production API и объектное хранилище реально доступны для проверки?",
+    "Нужно ли сначала интегрировать Windows из issue #9 или брать publish preflight как следующий production slice?"
   ],
   "budget": {
     "max_sessions": null,

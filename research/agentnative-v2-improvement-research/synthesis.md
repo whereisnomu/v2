@@ -189,3 +189,21 @@ Git/bundle for text + resumable object protocol for media
 Если выбирать только одну большую работу, нужно сделать `timeline manifest + validation + render manifest + semantic diff`. Это даст наибольший прирост: монтаж перестанет быть только заявлением агента, а станет проверяемым, переносимым и восстанавливаемым объектом. После этого proxy, OTIO, remote snapshots и collaboration будут надстройками над устойчивым основанием, а не разрозненными функциями.
 
 Открытые вопросы, от которых зависит детализация: целевая аудитория (кодовые генераторы или монтажёры NLE), обязательные форматы обмена, наличие реального production API, Windows/macOS/Linux приоритеты, требования к цвету/аудио и допустимая серверная стоимость хранения.
+
+## Актуальный аудит 29 ноября 2026 года
+
+Upstream `main` по-прежнему находится на `66a323b` / `v0.11.3`. Локальная ветка `03abd76` содержит шесть незапушенных коммитов с timeline/provenance-прототипом; issue #8 оформляет этот слой как предложение, но не меняет upstream. В репозитории также открыты [PR #6](https://github.com/agentnativeinc/v2/pull/6), [PR #7](https://github.com/agentnativeinc/v2/pull/7) и [issue #9](https://github.com/agentnativeinc/v2/issues/9) о Windows. [C-018] [C-020]
+
+Главный новый практический приоритет — Windows. Проверка `GOOS=windows GOARCH=amd64 go test ./cmd/v2 ./internal/...` на текущем checkout завершается до тестов: отсутствуют `platform.InstallHint`, `store.Clone` и `copyReason`, а `internal/walk` использует Unix-only `unix.Stat_t`. Issue #9 сообщает о готовом локальном патче, поэтому разумнее интегрировать и проверить существующую работу, чем проектировать Windows-порт с нуля. Нужны также Windows CI, решение по updater/release artifact и перенос Unix-зависимых e2e helpers. [C-019]
+
+После этого порядок работ стоит изменить так:
+
+1. принять малые upstream PR #6/#7;
+2. интегрировать Windows с консервативным hash-cache, copy-only store clone, CI и явной политикой выпуска;
+3. добавить publish preflight: сейчас `push` отправляет readable tracked code и полный Git bundle, а secret check проверяет только prompt/title/change metadata. Нужны exposure report, full-tree/history scan, candidate digest и approval перед public publish; [C-021]
+4. добавить `gc --dry-run` на основе snapshot roots, не удаляя объекты без явного подтверждения; [C-022]
+5. расширить asset index: streams, duration, timebase, codec, color/audio metadata и probe status, чтобы `doctor` мог проверять source ranges и render dependencies; [C-023]
+6. добавить staging API contract tests, поскольку fake site не доказывает production authorization, token expiry, signed redirects, quotas и retention; [C-024]
+7. только затем расширять timeline gap/transition/effect/keyframe semantics и OTIO adapters.
+
+Эта последовательность лучше, чем немедленно строить браузерный NLE: она сначала устраняет фактический платформенный и publish-риск, затем делает media provenance и lifecycle проверяемыми. Новые наблюдения и приоритеты сохранены в `notes/current-audit-2026-11-29.md`.
